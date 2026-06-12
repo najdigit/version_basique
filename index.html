@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire simple - Version 1.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Formulaire Utilisateur - Version Basique</h1>
+        
+        <form id="simpleForm">
+            <div class="form-group">
+                <label for="nom">Nom :</label>
+                <input type="text" id="nom" name="nom" placeholder="Entrez votre nom">
+            </div>
+            
+            <div class="form-group">
+                <label for="prenom">Prénom :</label>
+                <input type="text" id="prenom" name="prenom" placeholder="Entrez votre prénom">
+            </div>
+            
+            <button type="submit" class="btn">Valider</button>
+        </form>
+        
+        <div id="resultat" class="resultat"></div>
+    </div>
+
+    <script>
+        document.getElementById('simpleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nom = document.getElementById('nom').value;
+            const prenom = document.getElementById('prenom').value;
+            document.getElementById('resultat').innerHTML = 
+                `<p>Bonjour ${prenom} ${nom} !</p>`;
+        });
+    </script>
+</body>
+</html>
